@@ -149,13 +149,14 @@ h1, h2 {
 }
 
 .landing img.intro {
-    grid-column: 1 / -1;
-    width: 100%;
-    max-width: 680px;
-    aspect-ratio: auto;
+grid-column: 1 / -1;
+    width: auto;
+    height: auto;
+    max-width: min(100%, 680px);
     max-height: 520px;
+    aspect-ratio: auto;
+    object-fit: contain;
     margin: 0 auto;
-    object-fit: cover;
 }
 
 .landing h2 {
