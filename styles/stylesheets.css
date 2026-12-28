@@ -1,0 +1,757 @@
+/* =========================================
+   1. Variables & Base Reset
+   ========================================= */
+:root {
+    --color-bg: #ffffff;
+    --color-text: #111111;
+    --color-red: #bf2633;
+    --color-red-dark: #9c1d28;
+    --color-green: #0a6847;
+    --color-note-bg: #fdf1c8;
+    --color-note-border: #333333;
+
+    --font-display: 'Khand', sans-serif;    
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+    --container-max: 960px;
+    --radius-img: 20px;
+    --radius-card: 10px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+    overflow-x: clip;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.5;
+    overflow-x: clip;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+h1, h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+}
+
+/* Shared section container sizing */
+.landing,
+.portfolio,
+.pricing,
+.faq,
+.contact {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+}
+
+/* =========================================
+   2. Navbar
+   ========================================= */
+.navbar {
+    width: 100%;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(6px);
+    z-index: 100;
+}
+
+.navbar nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-logo img {
+    height: 44px;
+    width: auto;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--color-red);
+}
+
+/* Hamburger button (hidden on desktop) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.hamburger .bar {
+    width: 24px;
+    height: 3px;
+    background-color: var(--color-text);
+    border-radius: 2px;
+}
+
+/* =========================================
+   3. Landing Section
+   ========================================= */
+.landing {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    text-align: center;
+    padding-top: 2rem;
+}
+
+.landing h1 {
+    grid-column: 1 / -1;
+    font-size: clamp(3.5rem, 8vw, 5.5rem);
+    margin-bottom: 1rem;
+}
+
+.landing img:not(.decor) {
+    width: 100%;
+    aspect-ratio: 1 / 1.05;
+    object-fit: cover;
+    border-radius: var(--radius-img);
+
+}
+
+.landing img.intro {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 680px;
+    aspect-ratio: auto;
+    max-height: 520px;
+    margin: 0 auto;
+    object-fit: cover;
+}
+
+.landing h2 {
+    grid-column: 1 / -1;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    margin-top: 4rem;
+}
+
+.landing h3 {
+    grid-column: 1 / -1;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 1.1rem;
+    max-width: 520px;
+    margin: 0 auto;
+    color: #333333;
+}
+
+.landing-socials {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+}
+
+.social-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.2rem;
+    border: 1.5px solid var(--color-text);
+    border-radius: 999px;
+    background-color: #ffffff;
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.social-pill svg {
+    width: 17px;
+    height: 17px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+.social-pill:hover {
+    background-color: var(--color-red);
+    border-color: var(--color-red);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+/* =========================================
+   4. Portfolio Section
+   ========================================= */
+.portfolio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    text-align: center;
+}
+
+.portfolio h2 {
+    grid-column: 1 / -1;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    margin-bottom: 1rem;
+}
+
+.portfolio img:not(.decor) {
+    width: 100%;
+    aspect-ratio: 1 / 1.05;
+    object-fit: cover;
+    border-radius: var(--radius-img);
+    background-color: #eeeeee;
+}
+
+.portfolio-toggle {
+    display: none;
+    grid-column: 1 / -1;
+    margin: 0.5rem auto 0;
+    padding: 0.65rem 1.5rem;
+    background-color: var(--color-red);
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.portfolio-toggle:hover {
+    background-color: var(--color-red-dark);
+}
+
+/* =========================================
+   5. Pricing Section
+   ========================================= */
+.pricing {
+    max-width: 960px;
+}
+
+.pricing h2 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.jerseyPricing,
+.canvasPricing {
+    display: grid;
+    grid-template-columns: 260px 1fr 300px;
+    grid-template-areas:
+        "img title notes"
+        "img price notes";
+    column-gap: 2.5rem;
+    align-items: center;
+    margin-bottom: 2.5rem;
+}
+
+.jerseyPricing img,
+.canvasPricing img {
+    grid-area: img;
+    width: 260px;
+    height: 260px;
+    object-fit: cover;
+    background-color: #eeeeee;
+}
+
+.jerseyPricing h3,
+.canvasPricing h3 {
+    grid-area: title;
+    align-self: end;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.jerseyPricing .cost,
+.canvasPricing .cost {
+    grid-area: price;
+    align-self: start;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2rem;
+    color: var(--color-red);
+}
+
+/* Sticky-note box with CSS pushpin */
+.jerseyPricing p:last-of-type,
+.canvasPricing p:last-of-type {
+    grid-area: notes;
+    position: relative;
+    background-color: var(--color-note-bg);
+    border: 1.5px solid var(--color-note-border);
+    padding: 2rem 1.25rem;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.95rem;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* Red pushpin at the top center of the note */
+.jerseyPricing p:last-of-type::before,
+.canvasPricing p:last-of-type::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #e65a65;
+    border: 1.5px solid #222222;
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================
+   6. FAQ Section
+   ========================================= */
+.faq {
+    max-width: 650px;
+    text-align: center;
+}
+
+.faq h2 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    margin-bottom: 2.5rem;
+}
+
+.faq h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--color-red);
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.faq p {
+    font-size: 0.95rem;
+    color: #222222;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   7. Contact Section
+   ========================================= */
+.contact {
+    text-align: center;
+    padding-bottom: 6rem;
+}
+
+.contact h2 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    margin-bottom: 2rem;
+}
+
+.contactBox {
+    max-width: 480px;
+    margin: 0 auto;
+    background-color: var(--color-red);
+    padding: 2rem 2rem 1.75rem;
+    border-radius: var(--radius-card);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    text-align: left;
+}
+
+.form-group {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    align-items: start;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #ffffff; /* White for readability; swap to #111111 to match mockup strictly */
+    padding-top: 0.45rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: none;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    background-color: #ffffff;
+    color: var(--color-text);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: 2px solid #111111;
+}
+
+.contactBox button[type="submit"] {
+    display: block;
+    margin: 1.25rem 0 0 auto;
+    padding: 0.6rem 2rem;
+    background-color: #111111;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.contactBox button[type="submit"]:hover {
+    background-color: #333333;
+}
+
+.contactBox button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   8. Footer
+   ========================================= */
+/* =========================================
+   8. Footer
+   ========================================= */
+footer {
+    border-top: 2px solid #eeeeee;
+    padding: 3rem 1.5rem 2.5rem;
+    text-align: center;
+    background-color: #fafafa;
+}
+
+.footer-content {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.footer-logo img {
+    height: 40px;
+    width: auto;
+}
+
+.footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.footer-socials a {
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.footer-socials a:hover {
+    color: var(--color-red);
+}
+
+.footer-copy {
+    font-size: 0.85rem;
+    color: #555555;
+    margin-top: 0.5rem;
+}
+
+.footer-disclaimer {
+    font-size: 0.75rem;
+    color: #888888;
+    max-width: 480px;
+}
+
+/* =========================================
+   10. Back to Top Button
+   ========================================= */
+#back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--color-red);
+    color: #ffffff;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 99;
+
+    /* Hidden by default until the user scrolls */
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+}
+
+/* =========================================
+   11. Decorative Side Graphics
+   ========================================= */
+.landing,
+.portfolio,
+.pricing,
+.faq,
+.contact {
+    position: relative;
+    isolation: isolate;
+}
+
+.decor {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none; /* Prevents graphics from blocking clicks/links */
+    user-select: none;
+    height: auto;
+}
+
+/* Landing swirls (bleeding off viewport edges) */
+.decor-swirl-right {
+    right: calc(50% - 50vw);
+    top: 20%;
+    width: 220px;
+}
+
+.decor-swirl-left {
+    left: calc(50% - 50vw);
+    bottom: -110px;
+    width: 210px;
+}
+
+/* Portfolio splashes (anchored near the 3-image grid) */
+.decor-splash-red {
+    top: 85px;
+    left: -45px;
+    width: 130px;
+}
+
+.decor-splash-green {
+    bottom: -30px;
+    right: -55px;
+    width: 130px;
+}
+
+/* FAQ / Contact left-edge green waves */
+.decor-waves-left {
+    left: calc(30% - 50vw);
+    bottom: -90px;
+    width: 480px;
+}
+
+/* Contact bottom-right beige blob */
+.decor-blob-bottom {
+    right: calc(20% - 50vw);
+    bottom: 0;
+    width: 500px;
+}
+
+/* Scale down or hide on smaller screens so they don't crowd the text */
+@media (max-width: 1024px) {
+    .decor {
+        opacity: 100%;
+        transform: scale(0.75);
+    }
+}
+
+#back-to-top.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+#back-to-top:hover {
+    background-color: var(--color-red-dark);
+}
+
+/* =========================================
+   9. Responsive (Tablet & Mobile)
+   ========================================= */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #ffffff;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+        padding: 1.5rem 0;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .landing,
+    .portfolio {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing h2 {
+        text-align: center;
+    }
+
+    .jerseyPricing,
+    .canvasPricing {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "img"
+            "title"
+            "price"
+            "notes";
+        justify-items: center;
+        text-align: center;
+        gap: 0.75rem;
+    }
+
+    .jerseyPricing p:last-of-type,
+    .canvasPricing p:last-of-type {
+        width: 100%;
+        max-width: 320px;
+        margin-top: 0.75rem;
+    }
+
+    .form-group {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+    }
+
+    .form-group label {
+        padding-top: 0;
+    }
+
+    .landing,
+    .portfolio,
+    .pricing,
+    .faq,
+    .contact {
+    position: relative;
+    isolation: isolate;
+}
+
+.decor {
+        display: block;
+        transform: none; /* Resets the tablet scale */
+    }
+
+
+    /* Tuck side swirls behind the landing section */
+    .decor-swirl-right {
+        width: 150px;
+        right: -45px;
+        top: 10%;
+        opacity: 100%;
+    }
+
+    .decor-swirl-left {
+        width: 150px;
+        left: -45px;
+        bottom: 500px;
+        opacity: 100%;
+
+    }
+
+    /* Keep splashes tucked near the top-left and bottom-right of the stacked gallery */
+    .decor-splash-red {
+        width: 85px;
+        top: 75px;
+        left: -10px;
+        opacity: 100%;
+    }
+
+    .decor-splash-green {
+        width: 85px;
+        bottom: -10px;
+        right: -10px;
+        opacity: 100%;
+    }
+
+    /* Subtle waves behind FAQ */
+    .decor-waves-left {
+        width: 130px;
+        left: -30px;
+        bottom: -20px;
+        opacity: 100%;
+    }
+
+    /* Soft blob behind the Contact form */
+    .decor-blob-bottom {
+        width: 180px;
+        right: -40px;
+        bottom: 0;
+        opacity: 100%;
+    }
+
+    /* Show only the first 3 portfolio photos on mobile until expanded */
+    .portfolio:not(.expanded) img:not(.decor):nth-of-type(n+4) {
+        display: none;
+    }
+
+    .portfolio-toggle {
+        display: inline-block;
+    }
+
+    /* Larger pricing images on mobile */
+    .jerseyPricing img,
+    .canvasPricing img {
+        width: 100%;
+        max-width: 340px;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+}
