@@ -53,6 +53,7 @@ h1, h2 {
 /* Shared section container sizing */
 .landing,
 .portfolio,
+.commissions,
 .pricing,
 .faq,
 .contact {
@@ -254,6 +255,36 @@ grid-column: 1 / -1;
 
 .portfolio-toggle:hover {
     background-color: var(--color-red-dark);
+}
+
+/* =========================================
+    Commissions Section
+    ======================================== */
+.commissions {
+    text-align: center;
+}
+
+.commissions h2 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    margin-bottom: 1.5rem;
+}
+
+.commissions h3:first-of-type {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    color: var(--color-red);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.5rem;
+}
+
+.commissions h3:last-of-type {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 1.1rem;
+    color: #333333;
+    max-width: 520px;
+    margin: 0 auto;
 }
 
 /* =========================================
